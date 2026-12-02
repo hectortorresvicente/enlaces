@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f7faf9">
+  <meta name="description" content="Enlaces profesionales, proyectos y contacto de Hèctor Torres Vicente.">
+  <meta property="og:title" content="Hèctor Torres Vicente · Enlaces y contacto">
+  <meta property="og:description" content="Encuentra mis redes, proyectos y formas de contacto en un único lugar.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hectortorresvicente.github.io/enlaces/">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <title>Hèctor Torres Vicente · Enlaces</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="hero" aria-label="Presentación">
+      <div class="avatar" aria-hidden="true">HT</div>
+      <h1 id="nombre">Hèctor Torres Vicente</h1>
+      <p class="descr" id="bio">Mis redes, proyectos y datos de contacto en un único lugar.</p>
+    </section>
+    <nav id="enlaces" aria-label="Mis enlaces">
+      <!-- Secciones y tarjetas generadas desde PostgreSQL o desde la copia local -->
+    </nav>
+    <div class="action-row">
+      <button class="soft-button" id="compartir" type="button" aria-label="Compartir esta página">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.8 6.6-4.2M8.7 13.2l6.6 4.2"/></svg>
+        Compartir página
+      </button>
+      <button class="soft-button" type="button" id="mostrarqr" aria-expanded="false" aria-controls="panelqr">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v3M18 21h3M14 21v-2"/></svg>
+        Ver mi QR
+      </button>
+    </div>
+    <section id="panelqr" class="qr-panel" aria-label="Código QR de esta página">
+      <img src="assets/img/qr-enlaces.png" loading="lazy" alt="Código QR que abre esta página de enlaces">
+      <p>Escanéalo para abrir esta página desde otro dispositivo.</p>
+    </section>
+    <footer class="footer">Un único lugar para conectar y compartir.</footer>
+  </main>
+  <div id="aviso" class="notice" role="status" aria-live="polite"></div>
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

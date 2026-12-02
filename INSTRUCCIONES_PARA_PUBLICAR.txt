@@ -1,0 +1,36 @@
+PROYECTO QR HTV — PUBLICACIÓN DE LA INTEGRACIÓN SUPABASE
+
+REPOSITORIO: https://github.com/hectortorresvicente/enlaces
+WEB PÚBLICA: https://hectortorresvicente.github.io/enlaces/
+
+ANTES DE SUBIR (OBLIGATORIO):
+1. Haz una copia de tu repositorio GitHub: Code > Download ZIP.
+2. En esta carpeta de publicación sustituye:
+     assets/js/api/config.js
+   por EL ARCHIVO config.js QUE YA CONFIGURASTE Y PROBASTE CON ÉXITO
+   en tu ordenador dentro de web-qr/assets/js/api/.
+   El archivo de este ZIP viene SIN CONFIGURAR intencionadamente.
+3. Verifica que config.js SOLO contiene:
+   - URL del proyecto Supabase (...supabase.co)
+   - clave pública sb_publishable_...
+   Nunca subir sb_secret_..., service_role ni contraseña PostgreSQL.
+4. Comprueba en tu equipo que el archivo configurado realmente contiene la URL y la clave pública.
+
+PUBLICACIÓN:
+5. En GitHub repo enlaces pulsa Add file > Upload files.
+6. Arrastra los archivos y carpetas DE ESTA CARPETA, no el ZIP.
+   index.html debe quedar en la raíz y assets/css, assets/js y assets/img
+   deben conservar sus rutas. GitHub permite sobreescribir archivos con igual ruta.
+7. Guarda con Commit changes. No cambies Settings > Pages, repo ni URL.
+8. Revisa https://hectortorresvicente.github.io/enlaces/ con Ctrl+F5.
+9. F12 > Network > Fetch/XHR. Comprueba petición published_sites con 200.
+10. Revisa Instagram, LinkedIn, GitHub, Portafolio, correo, teléfono,
+    botones Compartir y Ver QR.
+
+IMPORTANTE: Los archivos antiguos de la raíz del repositorio pueden quedar
+tras subir esta versión; NO los elimines hasta comprobar el funcionamiento.
+La página puede mostrar la copia local si la API falla; en consola o en el
+atributo data-content-source del elemento HTML puedes ver el origen.
+
+La nueva versión fue construida a partir de la versión que se probó
+localmente. No hemos modificado la web pública desde esta conversación.
