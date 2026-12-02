@@ -1,137 +1,50 @@
-<!doctype html>
-<html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#f7faf9">
-  <meta name="description" content="Enlaces profesionales, proyectos y contacto de Hèctor Torres Vicente.">
-  <meta property="og:title" content="Hèctor Torres Vicente · Enlaces y contacto">
-  <meta property="og:description" content="Encuentra mis redes, proyectos y formas de contacto en un único lugar.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://hectortorresvicente.github.io/enlaces/">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <title>Hèctor Torres Vicente · Enlaces</title>
-  <style>
-    :root {--bg:#f7faf9;--ink:#192131;--muted:#666c79;--card:#fff;--border:#e3ecea;--pink:#198f90;--orange:#5ccbbb;--ring:#28b6b5;--radius:22px;}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;min-height:100vh;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:radial-gradient(ellipse 45% 25% at 90% 0%,rgba(27,177,169,.11),transparent 80%),radial-gradient(ellipse 35% 30% at 0% 45%,rgba(74,194,188,.09),transparent 83%),var(--bg)}
-    a{text-decoration:none;color:inherit}
-    .shell{width:min(100% - 32px,580px);margin:0 auto;padding:42px 0 45px}
-    .status:before{content:"";width:7px;height:7px;border-radius:50%;background:#69aa89}
-    .hero{text-align:center;margin:0 auto 30px}
-    .avatar{position:relative;width:98px;height:98px;display:grid;place-items:center;margin:0 auto 20px;border-radius:32px;color:#fff;font-size:35px;letter-spacing:-.08em;font-weight:750;background:linear-gradient(135deg,#70d6c9 2%,#22bdb5 54%,#087c8b 98%);box-shadow:0 16px 35px rgba(14,147,150,.20)}
-    .avatar:after{content:"";position:absolute;inset:-6px;border:1px solid rgba(18,156,151,.19);border-radius:38px}
-    h1{font-size:clamp(1.85rem,6vw,2.3rem);letter-spacing:-.052em;margin:0 0 9px;line-height:1.16}
-    .descr{max-width:405px;margin:12px auto 0;font-size:.88rem;color:#777885;line-height:1.65}
-    .section{margin-top:27px}
-    .section h2{font-size:.74rem;font-weight:850;letter-spacing:.15em;text-transform:uppercase;color:#708789;margin:0 6px 12px}
-    .cards{display:grid;gap:11px}
-    .link-card{display:flex;align-items:center;gap:14px;min-height:80px;border-radius:var(--radius);border:1px solid var(--border);background:rgba(255,255,255,.92);padding:14px 15px;box-shadow:0 5px 17px rgba(32,29,39,.025);transition:transform .17s ease,box-shadow .17s ease,border-color .17s ease}
-    .link-card:hover,.link-card:focus-visible{transform:translateY(-3px);box-shadow:0 12px 24px rgba(32,29,39,.07);border-color:#a9dfdc;outline:none}
-    .icon-wrap{width:48px;height:48px;display:grid;place-items:center;flex-shrink:0;border-radius:16px;background:#ebf7f5;color:#168d8c}
-    .icon-wrap svg{width:24px;height:24px}
-    .icon-wrap.instagram{color:#149b98;background:#e6f8f6}
-    .icon-wrap.linkedin{color:#0966c2;background:#ebf4ff}
-    .icon-wrap.github{color:#222e40;background:#eef0f4}
-    .icon-wrap.correo{color:#168f8e;background:#e7f6f3}
-    .icon-wrap.telefono{color:#23936e;background:#eaf8f2}
-    .icon-wrap.web{color:#6f4ec3;background:#f2edff}
-    .card-body{min-width:0;flex:1}
-    .card-title{display:block;font-weight:730;font-size:1rem;letter-spacing:-.015em}
-    .card-subtitle{display:block;color:#777783;margin-top:3px;font-size:.83rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-    .arrow{width:20px;height:20px;flex-shrink:0;color:#a1a0a5}
-    .action-row{display:flex;gap:10px;margin-top:21px}
-    .soft-button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 10px;border:1px solid #dbeae8;background:#fff;border-radius:16px;font:inherit;font-size:.85rem;color:#514a58;font-weight:700;cursor:pointer;transition:background .2s}
-    .soft-button:hover,.soft-button:focus-visible{background:#ecfaf8;outline:2px solid #b5e7df;outline-offset:2px}
-    .soft-button svg{width:17px;height:17px}
-    .qr-panel{display:none;text-align:center;margin-top:15px;padding:24px 12px 19px;background:#fff;border:1px solid var(--border);border-radius:22px}
-    .qr-panel.open{display:block}
-    .qr-panel img{width:220px;max-width:90%;height:auto;aspect-ratio:1;object-fit:contain}
-    .qr-panel p{color:#777783;font-size:.79rem;line-height:1.5;margin:7px 0 2px}
-    .footer{text-align:center;font-size:.77rem;color:#99929a;margin:29px 0 0}
-    .notice{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#192131;color:white;padding:12px 18px;border-radius:12px;font-size:.85rem;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:10;box-shadow:0 10px 25px #19213122}
-    .notice.show{opacity:1;transform:translate(-50%,0)}
-    @media(max-width:420px){.shell{width:min(100% - 28px,580px);padding-top:25px}.link-card{min-height:76px}.action-row{flex-wrap:wrap}}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
-  </style>
-</head>
-<body>
-  <main class="shell">
-    <section class="hero" aria-label="Presentación">
-      <div class="avatar" aria-hidden="true">HT</div>
-      <h1 id="nombre">Hèctor Torres Vicente</h1>
-      <p class="descr" id="bio">Mis redes, proyectos y datos de contacto en un único lugar.</p>
-    </section>
-    <nav id="enlaces" aria-label="Mis enlaces">
-      <section class="section"><h2>Redes y proyectos</h2><div class="cards" id="grupo-redes"></div></section>
-      <section class="section"><h2>Contacto directo</h2><div class="cards" id="grupo-contacto"></div></section>
-      <section class="section" id="seccion-paginas" hidden><h2>Otras páginas y proyectos</h2><div class="cards" id="grupo-paginas"></div></section>
-    </nav>
-    <div class="action-row">
-      <button class="soft-button" id="compartir" type="button" aria-label="Compartir esta página">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.8 6.6-4.2M8.7 13.2l6.6 4.2"/></svg>
-        Compartir página
-      </button>
-      <button class="soft-button" type="button" id="mostrarqr" aria-expanded="false" aria-controls="panelqr">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v3M18 21h3M14 21v-2"/></svg>
-        Ver mi QR
-      </button>
-    </div>
-    <section id="panelqr" class="qr-panel" aria-label="Código QR de esta página">
-      <img src="qr-enlaces.png" loading="lazy" alt="Código QR que abre esta página de enlaces">
-      <p>Escanéalo para abrir esta página desde otro dispositivo.</p>
-    </section>
-    <footer class="footer">Un único lugar para conectar y compartir.</footer>
-  </main>
-  <div id="aviso" class="notice" role="status" aria-live="polite"></div>
-  <script src="enlaces.js"></script>
-  <script>
-    'use strict';
-    const ICONS = {
-      instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none"/>',
-      linkedin: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7m0-10v.1M12 17v-7m0 3.2a3.2 3.2 0 0 1 6.4 0V17"/>',
-      github: '<path d="M9 19.1c-4.5 1.3-4.5-2.2-6.3-2.7M15 21v-3.6c0-1 .1-1.4-.5-2 2.6-.3 5.3-1.2 5.3-5.8 0-1.3-.4-2.5-1.2-3.4.1-.4.5-1.7-.1-3.3 0 0-1-.3-3.4 1.3a11.9 11.9 0 0 0-6.2 0C6.5 2.6 5.5 3 5.5 3c-.6 1.6-.2 2.9-.1 3.3-.8.9-1.2 2.1-1.2 3.4 0 4.6 2.7 5.5 5.3 5.8-.6.6-.6 1.1-.6 2V21"/>',
-      correo: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
-      telefono: '<path d="M21 16.4v3a2 2 0 0 1-2.2 2A17.8 17.8 0 0 1 2.6 5.2 2 2 0 0 1 4.6 3h3a2 2 0 0 1 2 1.7l.5 2.7a2 2 0 0 1-.6 2L7.7 11a14 14 0 0 0 5.3 5.3l1.6-1.8a2 2 0 0 1 2-.6l2.7.5A2 2 0 0 1 21 16.4z"/>',
-      web: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18"/>'
-    };
-    const ARROW = '<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>';
-    const svg = (name) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[name] || ICONS.web)+'</svg>';
-    const cfg = window.TARJETA || {};
-    for (const [id, prop] of [['nombre','nombre'],['bio','bio']]) {
-      if (cfg[prop]) document.getElementById(id).textContent=cfg[prop];
-    }
-    const groups = {redes:document.getElementById('grupo-redes'),contacto:document.getElementById('grupo-contacto'),paginas:document.getElementById('grupo-paginas')};
-    for (const item of (cfg.enlaces || [])) {
-      const group=groups[item.grupo];
-      if (!group || !item.url || !item.titulo) continue;
-      const a=document.createElement('a');a.className='link-card';a.href=item.url;
-      if (/^https:\/\//i.test(item.url)){a.target='_blank';a.rel='noopener noreferrer';}
-      else if(!/^(mailto:|tel:)/i.test(item.url)){continue;}
-      const mark=document.createElement('span');mark.className='icon-wrap '+(ICONS[item.icono]?item.icono:'web');mark.innerHTML=svg(item.icono);
-      const body=document.createElement('span');body.className='card-body';
-      const title=document.createElement('span');title.className='card-title';title.textContent=item.titulo;
-      const subtitle=document.createElement('span');subtitle.className='card-subtitle';subtitle.textContent=item.detalle || '';
-      body.append(title,subtitle);a.append(mark,body);a.insertAdjacentHTML('beforeend',ARROW);group.append(a);
-    }
-    if(groups.paginas.children.length)document.getElementById('seccion-paginas').hidden=false;
-    const siteUrl=cfg.url || 'https://hectortorresvicente.github.io/enlaces/';
-    let noticeTimeout;
-    function toast(message){let el=document.getElementById('aviso');el.textContent=message;el.classList.add('show');clearTimeout(noticeTimeout);noticeTimeout=setTimeout(()=>el.classList.remove('show'),2600);}
-    document.getElementById('mostrarqr').addEventListener('click',()=>{
-      const panel=document.getElementById('panelqr');const open=panel.classList.toggle('open');
-      document.getElementById('mostrarqr').setAttribute('aria-expanded',String(open));
-      if(open)panel.scrollIntoView({behavior:'smooth',block:'nearest'});
-    });
-    document.getElementById('compartir').addEventListener('click',async()=>{
-      try{
-        if(navigator.share){await navigator.share({title:cfg.nombre || 'Mis enlaces',url:siteUrl});return;}
-        if(navigator.clipboard && window.isSecureContext){await navigator.clipboard.writeText(siteUrl);toast('Enlace copiado');return;}
-        window.prompt('Copia el enlace de mi página:',siteUrl);
-      }catch(e){if(e.name!=='AbortError')window.prompt('Copia el enlace de mi página:',siteUrl);}
-    });
-  </script>
-</body>
-</html>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1927"><meta name="description" content="Hèctor Torres Vicente · PMO, Technical Manager y gestión de proyectos IT. Más de 10 años de trayectoria en gestión de proyectos."><title>Hèctor Torres Vicente · Portfolio profesional</title>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/chatbot.css"></head><body>
+<header class="site-header" id="siteHeader"><div class="header-left"><button class="menu-button" id="menuButton" type="button" aria-haspopup="dialog" aria-controls="menuDrawer" aria-expanded="false" aria-label="Abrir menú"><span class="hamburger" aria-hidden="true"><i></i><i></i><i></i></span></button><span class="header-section" id="currentSection">Inicio / 06</span></div><a class="brand" href="#inicio" aria-label="Ir al inicio"><span class="brand-text">Hèctor Torres Vicente<small>PMO · TECHNICAL MANAGER</small></span><span class="monogram">HT.</span></a></header>
+<div class="menu-backdrop" id="menuBackdrop" aria-hidden="true"></div>
+<aside class="drawer" id="menuDrawer" role="dialog" aria-modal="true" aria-label="Menú de navegación" aria-hidden="true" inert><div class="drawer-top"><strong>Navegación</strong><button class="close-drawer" id="menuClose" type="button" aria-label="Cerrar menú">×</button></div><p class="drawer-hint">Accede a cualquier sección del currículum. Los enlaces te llevarán a ese bloque de esta misma página.</p><nav aria-label="Secciones del portfolio"><a class="nav-link" href="#inicio" data-section="inicio"><span>01</span>Inicio<b aria-hidden="true">↗</b></a>
+<a class="nav-link" href="#perfil" data-section="perfil"><span>02</span>Perfil profesional<b aria-hidden="true">↗</b></a>
+<a class="nav-link" href="#experiencia" data-section="experiencia"><span>03</span>Experiencia<b aria-hidden="true">↗</b></a>
+<a class="nav-link" href="#competencias" data-section="competencias"><span>04</span>Competencias<b aria-hidden="true">↗</b></a>
+<a class="nav-link" href="#formacion" data-section="formacion"><span>05</span>Formación y educación<b aria-hidden="true">↗</b></a>
+<a class="nav-link" href="#informacion" data-section="informacion"><span>06</span>Información personal<b aria-hidden="true">↗</b></a></nav><div class="drawer-foot">Hèctor Torres Vicente · Barcelona, España</div></aside>
+<main>
+<section class="hero" id="inicio" aria-labelledby="heroTitle"><div class="hero-inner"><span class="eyebrow">Portfolio profesional · 2026</span><h1 id="heroTitle"><span class="first">Hèctor</span><span class="last">Torres Vicente.</span></h1><p class="hero-role">PMO · Technical Manager · Gestión y dirección de proyectos IT</p><p class="hero-intro">Más de 10 años de trayectoria en gestión de proyectos y transformación de servicios.</p><div class="hero-cta"><a class="cta" href="#experiencia">Experiencia profesional <span aria-hidden="true">↗</span></a><a class="cta secondary" href="#perfil">Perfil profesional <span aria-hidden="true">↗</span></a></div></div><div class="hero-floor"><span>Barcelona · Cataluña · España</span><span class="scroll-cue">Desplázate para explorar <span aria-hidden="true">↓</span></span></div></section>
+<section class="content-section" id="perfil"><div class="section-inner"><div class="section-topline">01 / Perfil</div><h2 class="section-title">Perfil profesional.</h2><div class="profile-grid"><article class="pane"><h3>Trayectoria y responsabilidad</h3><p>Profesional con más de 10 años de trayectoria en gestión de proyectos y transformación de servicios. Especialización en PMO, gestión integral de proyectos IT y coordinación de equipos y proveedores, con experiencia en servicios públicos de Cataluña y entornos digitales.</p></article><article class="pane dark"><h3>Enfoque de gestión</h3><p>Enfoque en planificación, hitos, gestión contractual, riesgos y seguimiento ante órganos de dirección.</p></article></div><div class="profile-metrics"><div class="metric"><b>10+</b><span>Años en gestión de proyectos</span></div><div class="metric"><b>PMO</b><span>Gobierno y seguimiento</span></div><div class="metric"><b>E2E</b><span>Planificación y ejecución</span></div></div><div class="section-bottom"><a href="#experiencia">Siguiente: experiencia profesional ↗</a><a href="#inicio">Volver a portada ↑</a></div></div></section>
+<section class="content-section alt" id="experiencia"><div class="section-inner"><div class="section-topline">02 / Trayectoria</div><h2 class="section-title">Experiencia profesional.</h2><div class="experience-layout"><aside class="exp-sidebar"><strong>Trayectoria completa</strong><p>Proyectos y responsabilidades dentro del sector público, servicios de salud, consultoría, empresa y actividad independiente.</p></aside><div class="experience-list"><article class="experience-card accented"><div class="exp-meta"><span class="exp-company">Accenture <small>/ Servicios públicos</small></span><span class="exp-date">Oct. 2025 — Actualidad</span></div><h3>PMO / Responsable de contrato · Omnicanalidad (BIT)</h3><p class="exp-sub">Ayuntamiento de Barcelona · Servicios públicos</p><ul><li>Gestión y seguimiento de iniciativas de omnicanalidad: campañas, teleasistencia y atención social.</li><li>Coordinación de proveedores; definición de hitos, planificación de cronogramas y seguimiento de entregables.</li><li>Seguimiento de contratos, riesgos, desviaciones y compromisos; reporting y presentación en comités de dirección y de contrato.</li></ul></article>
+<article class="experience-card accented"><div class="exp-meta"><span class="exp-company">Accenture <small>/ Servicios públicos</small></span><span class="exp-date">Ene. 2025 — Actualidad</span></div><h3>Technical PMO Manager · PANGEA</h3><p class="exp-sub">CTTI · Intervención General · Generalitat de Catalunya</p><ul><li>Priorización y seguimiento de actuaciones tecnológicas junto con los órganos funcionales de la Generalitat y el CTTI.</li><li>Coordinación entre Intervención General, CTTI y proveedores tecnológicos del servicio económico-financiero.</li></ul></article>
+<article class="experience-card accented"><div class="exp-meta"><span class="exp-company">Accenture <small>/ Servicios públicos</small></span><span class="exp-date">Ene. 2024 — Actualidad</span></div><h3>PMO / Technical Manager · Oficina CTTI–ICS</h3><p class="exp-sub">Institut Català de la Salut · HES Ambulatorio y Arquitectura Central</p><ul><li>Gestión PMO de iniciativas de HES Ambulatorio, seguimiento y coordinación de equipos multidisciplinares.</li><li>Coordinación de actuaciones de arquitectura y evolución tecnológica, incluidas iniciativas de obsolescencia.</li></ul></article>
+<article class="experience-card accented"><div class="exp-meta"><span class="exp-company">Accenture <small>/ Servicios públicos</small></span><span class="exp-date">Jun. 2023 — Dic. 2023</span></div><h3>Gestor de proyectos IT · CatSalut SIVEC</h3><p class="exp-sub">CatSalut · Vigilancia epidemiológica</p><ul><li>Gestión del proyecto y definición funcional y de arquitectura de negocio.</li><li>Funciones de Product Owner y coordinación de equipos técnicos y funcionales.</li></ul></article><article class="experience-card"><div class="exp-meta"><span class="exp-company">Fihoca</span><span class="exp-date">Sept. 2022 — Jul. 2023</span></div><h3>Gestor de proyectos Salud IT</h3><p class="exp-sub">Mutua Universal</p><p class="exp-text">Gestión de proyectos TI/TIC, análisis funcional y coordinación de iniciativas; uso de metodologías Agile y herramientas como Jira.</p></article>
+<article class="experience-card"><div class="exp-meta"><span class="exp-company">Ferrovial</span><span class="exp-date">Mar. 2020 — Sept. 2022</span></div><h3>Responsable de proyectos Salud IT / Responsable funcional</h3><p class="exp-sub">Servicios 061 · 112 · Rastreadores COVID-19</p><p class="exp-text">Coordinación funcional y tecnológica de servicios críticos; análisis de necesidades, organización de equipos y seguimiento operativo.</p></article>
+<article class="experience-card"><div class="exp-meta"><span class="exp-company">Viseo</span><span class="exp-date">Feb. 2019 — Abr. 2020</span></div><h3>Consultor IT funcional y técnico</h3><p class="exp-sub">Sector farmacéutico</p><p class="exp-text">Diseño funcional y participación en migraciones CRM de Siebel a Salesforce, en proyectos para Kern Pharma y Cinfa.</p></article>
+<article class="experience-card"><div class="exp-meta"><span class="exp-company">TorresVi</span><span class="exp-date">Ene. 2016 — Actualidad</span></div><h3>Dirección y gestión de actividad propia</h3><p class="exp-sub">Actividad profesional independiente · En paralelo a otras experiencias</p><p class="exp-text">Gestión de proyectos inmobiliarios y patrimoniales, desarrollo de marketing y seguimiento de campañas.</p></article>
+<article class="experience-card"><div class="exp-meta"><span class="exp-company">GrupoD / Barna Restaurantes</span><span class="exp-date">Ago. 2008 — Nov. 2014</span></div><h3>CEO · Gestión IT y e-commerce</h3><p class="exp-sub">Negocio digital y restauración</p><p class="exp-text">Desarrollo de aplicaciones y guías web para restauración; coordinación de equipos de desarrollo y marketing y seguimiento de indicadores.</p></article></div></div><div class="section-bottom"><a href="#competencias">Siguiente: competencias ↗</a><a href="#inicio">Volver a portada ↑</a></div></div></section>
+<section class="content-section" id="competencias"><div class="section-inner"><div class="section-topline">03 / Capacidades</div><h2 class="section-title">Competencias y tecnología.</h2><p class="section-lead">Capacidades de dirección y gestión de proyectos con conocimiento técnico y funcional de los entornos en los que se desarrollan.</p><div class="skills-grid"><article class="skills-box"><h3>Gestión y metodologías</h3><div class="tags"><span class="tag">PMO y gobierno de proyectos</span><span class="tag">Gestión E2E</span><span class="tag">Planificación y cronogramas</span><span class="tag">Gestión de proveedores</span><span class="tag">Gestión contractual</span><span class="tag">Gestión de riesgos</span><span class="tag">Seguimiento de hitos</span><span class="tag">Reporting y comités</span><span class="tag">Agile / Scrum</span><span class="tag">Waterfall</span><span class="tag">Gestión del cambio</span><span class="tag">Análisis funcional</span><span class="tag">KPIs</span><span class="tag">Gestión de stakeholders</span><span class="tag">Gestión de equipos</span><span class="tag">Design Thinking</span></div></article><article class="skills-box"><h3>Herramientas y tecnologías</h3><div class="tags"><span class="tag">Generador de agentes con IA</span><span class="tag">Claude</span><span class="tag">Copilot</span><span class="tag">ChatGPT</span><span class="tag">Jira</span><span class="tag">Trello</span><span class="tag">ValueEdge</span><span class="tag">Angular</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript / jQuery</span><span class="tag">Node.js</span><span class="tag">Java EE</span><span class="tag">Spring Boot</span><span class="tag">VB / .NET</span><span class="tag">API REST</span><span class="tag">SQL</span><span class="tag">Siebel</span><span class="tag">Salesforce</span><span class="tag">SAP</span></div></article></div><div class="section-bottom"><a href="#formacion">Siguiente: formación y educación ↗</a><a href="#inicio">Volver a portada ↑</a></div></div></section>
+<section class="content-section alt" id="formacion"><div class="section-inner"><div class="section-topline">04 / Aprendizaje</div><h2 class="section-title">Formación y educación.</h2><div class="education-list"><article class="degree"><div class="degree-mark"></div><div><h3>Professional Scrum Master I (PSM I)</h3><p>Certificación profesional</p></div></article>
+<article class="degree"><div class="degree-mark"></div><div><h3>Desarrollo de Aplicaciones con Tecnologías Web · Netmind</h3><p>Estudios Superiores</p></div></article>
+<article class="degree"><div class="degree-mark"></div><div><h3>Curso de Dirección Comercial · EAE Business School</h3><p>Formación complementaria</p></div></article>
+<article class="degree"><div class="degree-mark"></div><div><h3>Máster en Programación Neurolingüística (PNL) · IRCO</h3><p>Formación complementaria</p></div></article>
+<article class="degree"><div class="degree-mark"></div><div><h3>Fondos de Inversión · Mapfre</h3><p>Certificación</p></div></article>
+<article class="degree"><div class="degree-mark"></div><div><h3>Administración y Dirección de Empresas (ADE) · Universitat de Barcelona</h3><p>Estudios universitarios</p></div></article></div><div class="languages-card"><h3>Idiomas</h3><div class="web-lang"><div class="web-lang-label"><strong>Catalán</strong><span>Nativo</span></div><div class="web-lang-dots" aria-label="Catalán: 100 por ciento"><i class="dot filled"></i><i class="dot filled"></i><i class="dot filled"></i><i class="dot filled"></i><i class="dot filled"></i><i class="dot filled"></i><i class="dot filled"></i><i class="dot filled"></i><i class="dot filled"></i><i class="dot filled"></i></div><b>100%</b></div><div class="web-lang"><div class="web-lang-label"><strong>Castellano</strong><span>Nativo</span></div><div class="web-lang-dots" aria-label="Castellano: 100 por ciento"><i class="dot filled"></i><i class="dot filled"></i><i class="dot filled"></i><i class="dot filled"></i><i class="dot filled"></i><i class="dot filled"></i><i class="dot filled"></i><i class="dot filled"></i><i class="dot filled"></i><i class="dot filled"></i></div><b>100%</b></div><div class="web-lang"><div class="web-lang-label"><strong>Inglés</strong><span>Nivel medio</span></div><div class="web-lang-dots" aria-label="Inglés: 45 por ciento"><i class="dot filled"></i><i class="dot filled"></i><i class="dot filled"></i><i class="dot filled"></i><i class="dot half"></i><i class="dot empty"></i><i class="dot empty"></i><i class="dot empty"></i><i class="dot empty"></i><i class="dot empty"></i></div><b>45%</b></div></div><div class="section-bottom"><a href="#informacion">Siguiente: información personal ↗</a><a href="#inicio">Volver a portada ↑</a></div></div></section>
+<section class="content-section" id="informacion"><div class="section-inner"><div class="section-topline">05 / Contacto</div><h2 class="section-title">Información personal.</h2><div class="info-card"><div class="info-row"><b>Ubicación</b><span>Barcelona, Cataluña, España</span></div><div class="info-row"><b>Correo electrónico</b><a href="mailto:hector.torres.vicente@gmail.com">hector.torres.vicente@gmail.com</a></div><div class="info-row"><b>Teléfono</b><a href="tel:+34655954002">+34 655 954 002</a></div></div><div class="section-bottom"><a href="#inicio">Volver al inicio ↑</a></div></div></section>
+</main><footer class="footer"><span>© 2026 · Hèctor Torres Vicente · Portfolio profesional</span><a href="#inicio">Ir al inicio ↑</a></footer>
+
+<!-- Asistente del portfolio: disponible en todas las secciones -->
+<button class="cvchat-launch" id="cvchatToggle" type="button" aria-label="Abrir asistente del currículum" aria-expanded="false" aria-controls="cvchatPanel" title="Pregúntame sobre el currículum">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5c0 4.7-3.7 8-8.2 8-1.4 0-2.6-.3-3.7-.8L4 20l1.3-3.8A8 8 0 0 1 4 11.5C4 6.9 7.5 4 12 4s8 3 8 7.5Z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" stroke-width="2.7"/></svg>
+</button>
+<aside class="cvchat-panel" id="cvchatPanel" role="region" aria-label="Asistente sobre el currículum" aria-hidden="true" inert>
+ <header class="cvchat-head"><div class="cvchat-head-left"><div class="cvchat-avatar" aria-hidden="true">HT</div><div><strong>Asistente del portfolio</strong><small>Pregunta sobre mi experiencia profesional</small></div></div><button type="button" class="cvchat-icon-btn" id="cvchatClose" aria-label="Cerrar chat">×</button></header>
+ <div class="cvchat-body" id="cvchatMessages" role="log" aria-label="Conversación" aria-live="polite" aria-relevant="additions"></div>
+ <div class="cvchat-options"><div class="cvchat-options-main"><span class="cvchat-mode" id="cvchatMode">● Respuestas del CV · sin conexión</span><button type="button" class="cvchat-online-toggle" id="cvchatOnlineToggle">Activar IA generativa</button></div>
+  <div class="cvchat-consent" id="cvchatConsent"><p><strong>IA generativa externa.</strong> Al activarla, tu pregunta y el contenido público de este portfolio se enviarán a Puter para generar una respuesta. Puede solicitar inicio de sesión y aplicar créditos o tarifas según la cuenta del visitante. El modo local no envía datos. No incluyas información confidencial.</p><div class="cvchat-consent-actions"><button type="button" id="cvchatConsentCancel">Cancelar</button><button type="button" class="cvchat-accept" id="cvchatConsentAccept">Acepto y activar IA</button></div></div>
+ </div>
+ <form class="cvchat-compose" id="cvchatForm" autocomplete="off"><textarea id="cvchatInput" aria-label="Escribe tu pregunta sobre el currículum" maxlength="500" placeholder="¿Qué experiencia tiene en PMO?" rows="1"></textarea><button id="cvchatSend" type="submit" aria-label="Enviar pregunta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 16-8-5 16-3-7-8-1Z"/><path d="m12 13 8-9"/></svg></button></form>
+</aside>
+
+<a class="backtotop" href="#inicio" id="backToTop" aria-label="Volver al inicio">↑</a>
+<script src="assets/js/navigation.js"></script>
+<script src="assets/js/chatbot.js"></script>
+
+</body></html>
