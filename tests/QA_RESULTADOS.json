@@ -1,0 +1,17 @@
+{
+  "fecha": "2026-12-02",
+  "origen": "última versión turquesa sin cabecera y enlaces.js con Portafolio profesional",
+  "pruebas": {
+    "html_preservado": true,
+    "css_identico": true,
+    "sintaxis_js": true,
+    "prueba_dom_simulado": "PASS: Datos, seis enlaces, seguridad, QR, compartir",
+    "qr_escaneo": {
+      "qr-enlaces.png": "https://hectortorresvicente.github.io/enlaces/",
+      "qr-enlaces-negro.png": "https://hectortorresvicente.github.io/enlaces/"
+    },
+    "svg_valido": true,
+    "comparacion_visual_browser": "no ejecutada por bloqueo del navegador; pendiente de revisión al publicar"
+  },
+  "cambios": "separación de código en carpetas, rutas relativas nuevas, añadido enlace al Porfolio profesional previamente aprobado"
+}
